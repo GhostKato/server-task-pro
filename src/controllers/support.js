@@ -1,7 +1,7 @@
-import createHttpError from "http-errors";
-import { SMTP, TEMPLATES_DIR } from "../constants/index.js";
-import { env } from "../utils/env.js";
-import { sendEmailRequest } from "../utils/sendMail.js";
+import createHttpError from 'http-errors';
+import { SMTP, TEMPLATES_DIR } from '../constants/index.js';
+import { env } from '../utils/env.js';
+import { sendEmailRequest } from '../utils/sendMail.js';
 import path from 'node:path';
 import fs from 'node:fs/promises';
 import handlebars from 'handlebars';
@@ -9,23 +9,19 @@ import handlebars from 'handlebars';
 export const sendSupportMessageController = async (req, res) => {
   const email = req.body.email;
   const message = req.body.message;
-  // const supportEmail = "bilouspm@gmail.com";
-    const supportEmail = "taskpro.project@gmail.com";
+  const supportEmail = 'ghostkato.dev@gmail.com';
   if (!email || !message) {
     throw createHttpError(400, 'Email and message are required');
   }
 
-
   const sendEmailTemplatePath = path.join(TEMPLATES_DIR, 'support-email.html');
 
-  const templateSource = (
-    await fs.readFile(sendEmailTemplatePath)
-  ).toString();
+  const templateSource = (await fs.readFile(sendEmailTemplatePath)).toString();
 
   const template = handlebars.compile(templateSource);
   const html = template({
     email,
-    message
+    message,
   });
 
   try {
@@ -44,7 +40,7 @@ export const sendSupportMessageController = async (req, res) => {
   }
 
   res.json({
-    status:200,
-    message: `Hello, ${email}. The message sent to support`
+    status: 200,
+    message: `Hello, ${email}. The message sent to support`,
   });
 };
