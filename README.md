@@ -42,7 +42,7 @@
      - `DELETE /user/delete-user` — delete user account.
 
 4. **Customer Support & API Documentation:**
-   - Automated support email delivery using `Nodemailer` and `Handlebars` HTML templates.
+   - Automated support email delivery using `Brevo API` and `Handlebars` HTML templates.
    - Interactive OpenAPI documentation served via `Swagger UI Express` (`/api-docs`) and `ReDoc`.
    - Endpoints:
      - `POST /support/send-message` — send a support inquiry email (protected by `authenticate` middleware).
@@ -94,11 +94,9 @@ GOOGLE_OAUTH_CLIENT_ID=your_google_client_id
 GOOGLE_OAUTH_SECTRET=your_google_client_secret
 GOOGLE_OAUTH_REDIRECT_URI=your_redirect_uri
 
-SMTP_HOST=https://gmail.com
-SMTP_PORT=587
-SMTP_USER=your_email@gmail.com
-SMTP_PASSWORD=your_app_password
 SMTP_FROM=your_email@gmail.com
+
+BREVO_API_KEY=your_brevo_api_key
 ```
 
 ### Installation & Running
@@ -125,7 +123,7 @@ npm run build-docs
 
 2. **Core Functionality & Integrations:**
    - Implemented authentication flows, Google OAuth 2.0 login, hierarchical board/column/card CRUD operations, and theme switching.
-   - Added `Cloudinary` storage handlers for user avatars and `Nodemailer` + `Handlebars` email support.
+   - Added `Cloudinary` storage handlers for user avatars and `Brevo API` + `Handlebars` email support.
 
 3. **Documentation, Testing & Deployment:**
    - Documented all endpoints with `Swagger` / `ReDoc`, verified requests via `Postman`, and deployed the server on `Render`.
@@ -148,7 +146,7 @@ npm run build-docs
    - `Mongoose`
    - `Joi` (schema validation)
    - `Multer` (file uploads)
-   - `Nodemailer` & `Handlebars` (email service)
+   - `Brevo API` & `Handlebars` (email service)
    - `google-auth-library` (Google OAuth 2.0)
    - `bcrypt`, `cookie-parser`, `cors`, `dotenv`, `http-errors`, `swagger-ui-express`
 
